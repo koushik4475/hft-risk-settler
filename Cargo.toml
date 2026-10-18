@@ -1,0 +1,52 @@
+[package]
+name = "hft-risk-settler"
+version = "0.1.0"
+edition = "2021"
+authors = ["koushik4475 <koushik4475@gmail.com>"]
+description = "Ultra-Low-Latency Financial Settlement & Algorithmic Risk Router in Rust"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ER-brocode/hft-risk-settler"
+
+[dependencies]
+tokio = { version = "1.38", features = ["full"] }
+parking_lot = "0.12"
+crossbeam = "0.8"
+crossbeam-channel = "0.5"
+dashmap = "5.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+thiserror = "1.0"
+hdrhistogram = "7.5"
+rand = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.8", features = ["v4", "serde"] }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "risk_benchmark"
+harness = false
+
+[[test]]
+name = "microsecond_latency_risk_check_benchmark"
+path = "tests/microsecond_latency_risk_check_benchmark.rs"
+
+[[test]]
+name = "concurrent_settlement_test"
+path = "tests/concurrent_settlement_test.rs"
+
+[[test]]
+name = "router_slippage_test"
+path = "tests/router_slippage_test.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false
+debug = false
