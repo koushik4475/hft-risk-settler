@@ -1,6 +1,9 @@
 <div align="center">
 
-# ⚡ HFT Risk Settler ⚡
+# HFT Risk Settler | Rust Financial Settlement Simulation and Algorithmic Risk Engine
+
+HFT Risk Settler is a Rust research project exploring low-latency financial settlement workflows and quantitative risk controls. The README covers value-at-risk calculations, market-impact and slippage modelling, double-entry invariants, and multilateral netting concepts. It is a software and systems experiment—not a validated financial product, exchange, or source of investment advice; independently verify all models and benchmark conditions.
+
 ### Ultra-Low-Latency Financial Settlement & Algorithmic Risk Router in Rust
 
 [![CI](https://github.com/ER-brocode/hft-risk-settler/actions/workflows/ci.yml/badge.svg)](https://github.com/ER-brocode/hft-risk-settler/actions/workflows/ci.yml)
